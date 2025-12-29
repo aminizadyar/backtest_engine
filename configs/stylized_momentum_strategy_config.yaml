@@ -1,0 +1,36 @@
+DATA_LOADER:
+  NAME: "equity_indices_dataloader"
+  DATA_SOURCE: "local_csv"    
+  ASSET_INFO: ""
+  ASSET_DIR: "assets"
+  ASSET_LIST:
+    - "AEX Index"
+    - "DAX Index"
+    - "FTSEMIB Index"
+    - "EWW Index"
+    - "EWA Index"
+    - "EWY Index"
+    - "M1IN Index"
+    - "EWC Index"
+    - "EWQ Index"
+    - "TPX Index"
+    - "EWZ Index"
+    - "SXXP Index"
+    - "UKX Index"
+    - "NKY Index"
+    - "OMX Index"
+    - "MCHI Index"
+    - "IBEX Index"
+    - "NDX Index"
+    - "SPX Index"
+  DATA_FORMAT: "panel_data"
+  CALENDAR_SOURCE: ""
+  CALENDAR_SOURCE_PARAM: "Union"
+
+STRAT:
+  LOOKBACK_WINDOW: 6    # number of months
+  LOWER_QUANTILE: 0.60  # lower quantile threshold to go long
+  UPPER_QUANTILE: 0.90  # upper quantile threshold to go long
+  BENCHMARK: "SPX Index"
+  WEIGHTING_SCHEME: "equal_weighted"  # {"equal_weighted", "ew"} or {"inverse_volatility","inv_vol", "inverse_vol", "iv"}
+  EWMA_LAMBDA: 0.94  # for inverse-volatility weighting scheme
